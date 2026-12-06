@@ -11,6 +11,7 @@ import { FiX, FiChevronLeft, FiChevronRight, FiImage } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import { useGallery } from '../hooks/useGallery'
 import { getFolders } from '../services/gallery'
+import { siteData } from '../data/siteData'
 
 export default function Gallery() {
   const [folders, setFolders] = useState([])

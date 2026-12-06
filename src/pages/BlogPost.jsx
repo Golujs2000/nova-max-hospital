@@ -11,7 +11,7 @@ import { motion } from 'framer-motion'
 import { FiCalendar, FiUser, FiEye, FiTag, FiArrowLeft, FiShare2 } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import { useBlogPost } from '../hooks/useBlog'
-import { formatDate } from '../utils/helpers'
+import { formatDate, sanitizeHtml } from '../utils/helpers'
 import { siteData } from '../data/siteData'
 import toast from 'react-hot-toast'
 
@@ -124,7 +124,7 @@ export default function BlogPost() {
               {/* Content */}
               <div
                 className="blog-content"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
               />
 
               {/* Tags */}

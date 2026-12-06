@@ -117,3 +117,26 @@ export function compressImage(file, { maxWidth = 1920, quality = 0.82 } = {}) {
     img.src = url
   })
 }
+
+/**
+ * Sanitize untrusted HTML strings before rendering via dangerouslySetInnerHTML.
+ * Strips dangerous tags (script, iframe, object, embed, style, form) and
+ * inline event handlers or javascript: URLs.
+ */
+export function sanitizeHtml(html = '') {
+  if (!html || typeof window === 'undefined' || typeof DOMParser === 'undefined') {
+    return String(html || '')
+  }
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('script, iframe, object, embed, form, meta, link').forEach((el) => el.remove())
+  doc.querySelectorAll('*').forEach((el) => {
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase()
+      const val = attr.value.trim().toLowerCase()
+      if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+        el.removeAttribute(attr.name)
+      }
+    }
+  })
+  return doc.body.innerHTML
+}

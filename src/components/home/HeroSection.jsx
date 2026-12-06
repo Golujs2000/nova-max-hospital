@@ -9,7 +9,7 @@ import DoctorCard from '../DoctorCard'
 // Stats shown inside the hero
 const HERO_STATS = [
   { value: '5,000+', label: 'Happy Patients', icon: <FaHeartbeat className="w-5 h-5" /> },
-  { value: '5+',    label: 'Expert Doctors',  icon: <FaUserMd className="w-5 h-5" /> },
+  { value: '9+',    label: 'Expert Doctors',  icon: <FaUserMd className="w-5 h-5" /> },
   { value: '2,000+', label: 'Operations',      icon: <FaAmbulance className="w-5 h-5" /> },
   { value: '2026',    label: 'Established',      icon: <FaAward className="w-5 h-5" /> },
 ]

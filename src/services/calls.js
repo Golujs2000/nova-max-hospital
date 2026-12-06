@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import {
-  collection, getDocs, doc, deleteDoc, query, orderBy
+  collection, getDocs, doc, deleteDoc, query, orderBy, limit
 } from 'firebase/firestore'
 import { db } from '../firebase/config'
 
@@ -14,9 +14,9 @@ const LOGS_COL = ['callStats', 'total', 'logs']
 /**
  * Fetch all call logs, ordered by timestamp (newest first).
  */
-export async function getCallLogs() {
+export async function getCallLogs(maxLogs = 500) {
   try {
-    const q = query(collection(db, ...LOGS_COL), orderBy('timestamp', 'desc'))
+    const q = query(collection(db, ...LOGS_COL), orderBy('timestamp', 'desc'), limit(maxLogs))
     const snap = await getDocs(q)
     return snap.docs.map((d) => ({
       id: d.id,

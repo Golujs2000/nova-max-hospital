@@ -31,6 +31,7 @@ exports.createStaffUser = onCall({ enforceAppCheck: false, invoker: 'public' }, 
   if (!email || !password || !name) {
     throw new HttpsError('invalid-argument', 'email, password, and name are required.')
   }
+  const safeRole = role === 'admin' ? 'admin' : 'staff'
 
   // Create the Firebase Auth user (does NOT affect caller's session)
   const userRecord = await admin.auth().createUser({ email, password, displayName: name })
@@ -39,7 +40,7 @@ exports.createStaffUser = onCall({ enforceAppCheck: false, invoker: 'public' }, 
   await admin.firestore().collection('staff').doc(userRecord.uid).set({
     name,
     email,
-    role: role || 'staff',
+    role: safeRole,
     uid: userRecord.uid,
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
   })
@@ -98,6 +99,10 @@ exports.onNewAppointment = onDocumentCreated(
     const token = WHATSAPP_TOKEN.value()
     const phoneNumberId = WHATSAPP_PHONE_ID.value()
     const hospitalNumber = HOSPITAL_WHATSAPP.value()
+    if (!token || !phoneNumberId || !hospitalNumber) {
+      console.warn('WhatsApp config missing; skipping appointment notification.')
+      return
+    }
     const apiUrl = `https://graph.facebook.com/v18.0/${phoneNumberId}/messages`
     const headers = {
       Authorization: `Bearer ${token}`,
@@ -132,7 +137,7 @@ exports.onNewAppointment = onDocumentCreated(
     }
 
     // ── Message to PATIENT ──────────────────────────────────────────────
-    const cleanPatientPhone = phone.replace(/\D/g, '')
+    const cleanPatientPhone = String(phone || '').replace(/\D/g, '')
     const patientPhone = cleanPatientPhone.startsWith('91')
       ? cleanPatientPhone
       : `91${cleanPatientPhone}`
@@ -145,25 +150,29 @@ exports.onNewAppointment = onDocumentCreated(
         body:
           `✅ *Appointment Request Received!*\n\n` +
           `Dear *${name}*,\n\n` +
-          `Your appointment request at *Madhav Hospital* has been received.\n\n` +
+          `Your appointment request at *Nova Max Hospital* has been received.\n\n` +
           `📋 Booking ID: *${bookingId || snap.id}*\n` +
           `🏥 Department: *${department}*\n` +
           `📅 Preferred Date: ${formattedDate}\n\n` +
           `Our team will call you within *30 minutes* to confirm the appointment time.\n\n` +
-          `For emergencies, call: *+91 98765 00000*\n\n` +
-          `Thank you for choosing Madhav Hospital! 🙏`,
+          `For emergencies, call: *+91 72505 20694*\n\n` +
+          `Thank you for choosing Nova Max Hospital! 🙏`,
       },
     }
 
-    // Send both messages in parallel
-    try {
-      await Promise.allSettled([
-        axios.post(apiUrl, hospitalMessage, { headers }),
-        axios.post(apiUrl, patientMessage, { headers }),
-      ])
+    // Send both messages in parallel and inspect individual results
+    const requests = [axios.post(apiUrl, hospitalMessage, { headers })]
+    if (cleanPatientPhone.length >= 10) {
+      requests.push(axios.post(apiUrl, patientMessage, { headers }))
+    }
+    const results = await Promise.allSettled(requests)
+    const failures = results.filter((r) => r.status === 'rejected')
+    if (failures.length > 0) {
+      failures.forEach((f) =>
+        console.error('WhatsApp notification error:', f.reason?.response?.data || f.reason?.message)
+      )
+    } else {
       console.log(`WhatsApp notifications sent for booking ${bookingId || snap.id}`)
-    } catch (error) {
-      console.error('WhatsApp notification error:', error.response?.data || error.message)
     }
   }
 )
@@ -182,6 +191,11 @@ exports.onNewContactMessage = onDocumentCreated(
     const token = WHATSAPP_TOKEN.value()
     const phoneNumberId = WHATSAPP_PHONE_ID.value()
     const hospitalNumber = HOSPITAL_WHATSAPP.value()
+    if (!token || !phoneNumberId || !hospitalNumber) {
+      console.warn('WhatsApp config missing; skipping contact message notification.')
+      return
+    }
+    const safeMessage = String(message || '')
 
     const body = {
       messaging_product: 'whatsapp',
@@ -193,7 +207,7 @@ exports.onNewContactMessage = onDocumentCreated(
           `👤 From: *${name}*\n` +
           `📧 Email: ${email}\n` +
           `📌 Subject: ${subject}\n\n` +
-          `💬 Message:\n${message.slice(0, 500)}${message.length > 500 ? '…' : ''}`,
+          `💬 Message:\n${safeMessage.slice(0, 500)}${safeMessage.length > 500 ? '…' : ''}`,
       },
     }
 

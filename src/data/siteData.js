@@ -114,7 +114,7 @@ export const siteData = {
   stats: [
     { label: 'Satisfied Patients', value: 5000, suffix: '+', emoji: '😊' },
     { label: 'Year Established', value: 2026, suffix: '', emoji: '🏥' },
-    { label: 'Expert Doctors', value: 5, suffix: '+', emoji: '👨‍⚕️' },
+    { label: 'Expert Doctors', value: 9, suffix: '+', emoji: '👨‍⚕️' },
     { label: 'Successful Operations', value: 2000, suffix: '+', emoji: '🩺' },
   ],
 
@@ -131,6 +131,13 @@ export const siteData = {
     'Male Infertility',
     'Sexology',
     'General Surgery',
+    'Orthopaedics',
+    'Paediatrics',
+    'Cardiology',
+    'General Medicine',
+    'Dermatology (Skin & VD)',
+    'Obstetrics & Gynaecology',
+    'Neurosurgery',
     'ICU & Emergency Care',
     'Hemodialysis & Pathology',
   ],

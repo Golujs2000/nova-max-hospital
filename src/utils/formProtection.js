@@ -12,7 +12,7 @@
 //   validateContactForm     – full contact form validation
 // ─────────────────────────────────────────────────────────────
 
-const RATE_LIMIT_KEY = 'mh_form_'
+const RATE_LIMIT_KEY = 'nmh_form_'
 const RATE_LIMIT_MS = 60 * 1000 // 1 minute cooldown between submissions
 
 // Returns true if the honeypot field is empty (human), false if filled (bot)

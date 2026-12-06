@@ -22,7 +22,7 @@ import { siteData } from '../../data/siteData'
 const STATS = [
   { value: '5,000+', label: 'Satisfied Patients',    icon: <FaHeartbeat className="w-6 h-6" /> },
   { value: '2026',   label: 'Year Established',      icon: <FaCalendarCheck className="w-6 h-6" /> },
-  { value: '5+',    label: 'Expert Doctors',        icon: <FaUserMd className="w-6 h-6" /> },
+  { value: '9+',    label: 'Expert Doctors',        icon: <FaUserMd className="w-6 h-6" /> },
   { value: '2,000+', label: 'Successful Operations', icon: <FaAmbulance className="w-6 h-6" /> },
 ]
 

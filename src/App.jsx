@@ -20,25 +20,24 @@ import ProtectedRoute from './components/ProtectedRoute'
 
 // ── Public Pages ─────────────────────────────────────────────
 import Home from './pages/Home'
-import About from './pages/About'
-import Category from './pages/Category'
-import Doctors from './pages/Doctors'
-import DoctorProfile from './pages/DoctorProfile'
-import Gallery from './pages/Gallery'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
-import Contact from './pages/Contact'
-import ServiceDetail from './pages/ServiceDetail'
-// import HospitalServices from './pages/HospitalServices'
-import HospitalServiceDetail from './pages/HospitalServiceDetail'
-import TreatmentDetail from './pages/TreatmentDetail'
-import BookAppointment from './pages/BookAppointment'
-import AppointmentSuccess from './pages/AppointmentSuccess'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import Terms from './pages/Terms'
-import DataDeletion from './pages/DataDeletion'
-import NotFound from './pages/NotFound'
-import DrSinhaBoringCanalRoad from './pages/DrSinhaBoringCanalRoad'
+const About = lazy(() => import('./pages/About'))
+const Category = lazy(() => import('./pages/Category'))
+const Doctors = lazy(() => import('./pages/Doctors'))
+const DoctorProfile = lazy(() => import('./pages/DoctorProfile'))
+const Gallery = lazy(() => import('./pages/Gallery'))
+const Blog = lazy(() => import('./pages/Blog'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
+const Contact = lazy(() => import('./pages/Contact'))
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
+const HospitalServiceDetail = lazy(() => import('./pages/HospitalServiceDetail'))
+const TreatmentDetail = lazy(() => import('./pages/TreatmentDetail'))
+const BookAppointment = lazy(() => import('./pages/BookAppointment'))
+const AppointmentSuccess = lazy(() => import('./pages/AppointmentSuccess'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const Terms = lazy(() => import('./pages/Terms'))
+const DataDeletion = lazy(() => import('./pages/DataDeletion'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const DrSinhaBoringCanalRoad = lazy(() => import('./pages/DrSinhaBoringCanalRoad'))
 
 // ── Admin Pages (Lazy Loaded to improve public bundle size & speed) ──
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout'))

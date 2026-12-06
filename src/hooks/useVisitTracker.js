@@ -10,10 +10,12 @@
 // ─────────────────────────────────────────────────────────────
 
 import { useEffect } from 'react'
+import { doc, setDoc, increment, serverTimestamp, collection, addDoc } from 'firebase/firestore'
+import { db } from '../firebase/config'
 import { trackPhoneCall } from '../utils/callTracker'
 
-const SESSION_KEY = 'mh_visit_tracked'
-const GEO_KEY = 'mh_visitor_geo'
+const SESSION_KEY = 'nmh_visit_tracked'
+const GEO_KEY = 'nmh_visitor_geo'
 
 // Fetches the visitor's geolocation details once per session and caches it.
 async function getVisitorLocation() {
@@ -85,9 +87,6 @@ export function useVisitTracker() {
     async function trackVisit() {
       try {
         const geo = await geoPromise
-
-        const { db } = await import('../firebase/config')
-        const { doc, setDoc, increment, serverTimestamp, collection, addDoc } = await import('firebase/firestore')
 
         await Promise.all([
           setDoc(doc(db, 'siteStats', 'total'),

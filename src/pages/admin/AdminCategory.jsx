@@ -247,7 +247,9 @@ export default function AdminCategory({ categoryName, title }) {
     if (form.thumbnail) {
       try {
         await deleteObject(ref(storage, form.thumbnail))
-      } catch {}
+      } catch (err) {
+        console.warn('Failed to delete thumbnail:', err)
+      }
     }
     setForm((prev) => ({ ...prev, icon: '', thumbnail: '' }))
   }, [form.thumbnail])
@@ -306,7 +308,9 @@ export default function AdminCategory({ categoryName, title }) {
     if (form.heroImageStorage) {
       try {
         await deleteObject(ref(storage, form.heroImageStorage))
-      } catch {}
+      } catch (err) {
+        console.warn('Failed to delete hero image:', err)
+      }
     }
     setForm((prev) => ({ ...prev, heroImage: '', heroImageStorage: '' }))
   }, [form.heroImageStorage])

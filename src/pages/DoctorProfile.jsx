@@ -204,15 +204,6 @@ export default function DoctorProfile() {
                     <span className="text-slate-700 font-semibold">Location: Nova Max Hospital, Digha, Patna</span>
                   </div>
 
-                  {doctor.consultationFee && (
-                    <div className="flex items-center gap-3 p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
-                      <span className="w-4 h-4 text-emerald-700 font-extrabold flex items-center justify-center text-xs shrink-0">₹</span>
-                      <span className="text-slate-700 text-xs">
-                        OPD Consultation Fee: <strong className="text-emerald-800 font-bold">₹{doctor.consultationFee}</strong>
-                      </span>
-                    </div>
-                  )}
-
                   {doctor.phone && (
                     <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                       <FiPhone className="w-4 h-4 text-primary-600 shrink-0" />

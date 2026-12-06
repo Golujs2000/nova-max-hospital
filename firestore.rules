@@ -79,34 +79,42 @@ service cloud.firestore {
 
     match /siteStats/{doc} {
       allow read: if true;
-      allow update: if true; // anyone can increment visit counts
-      allow create: if doc == 'total' || 
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastVisit', 'date', 'month', 'year'])
+                    && request.resource.data.count is int;
+      allow create: if (doc == 'total' || 
                       doc.matches('^daily_\\d{4}-\\d{2}-\\d{2}$') ||
                       doc.matches('^monthly_\\d{4}-\\d{2}$') ||
-                      doc.matches('^yearly_\\d{4}$');
+                      doc.matches('^yearly_\\d{4}$'))
+                    && request.resource.data.count is int;
       allow delete: if isAdmin();
 
-      // Allow public to create log entries, and staff/admin to read them
+      // Allow public to create log entries with bounded fields, and staff/admin to read them
       match /logs/{logDoc} {
         allow read: if isStaff();
-        allow create: if true;
+        allow create: if request.resource.data.keys().hasAll(['timestamp', 'page'])
+                      && request.resource.data.page is string
+                      && request.resource.data.page.size() <= 500;
         allow update, delete: if isAdmin();
       }
     }
 
     match /callStats/{doc} {
       allow read: if true;
-      allow update: if true; // anyone can increment call counts
-      allow create: if doc == 'total' || 
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastCall', 'date', 'month', 'year'])
+                    && request.resource.data.count is int;
+      allow create: if (doc == 'total' || 
                       doc.matches('^daily_\\d{4}-\\d{2}-\\d{2}$') ||
                       doc.matches('^monthly_\\d{4}-\\d{2}$') ||
-                      doc.matches('^yearly_\\d{4}$');
+                      doc.matches('^yearly_\\d{4}$'))
+                    && request.resource.data.count is int;
       allow delete: if isAdmin();
 
-      // Allow public to create log entries, and staff/admin to read them
+      // Allow public to create log entries with bounded fields, and staff/admin to read them
       match /logs/{logDoc} {
         allow read: if isStaff();
-        allow create: if true;
+        allow create: if request.resource.data.keys().hasAll(['timestamp', 'page'])
+                      && request.resource.data.page is string
+                      && request.resource.data.page.size() <= 500;
         allow update, delete: if isAdmin();
       }
     }
@@ -117,8 +125,11 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasAll([
         'name', 'email', 'phone', 'department', 'date', 'message', 'status', 'createdAt'
       ]) && request.resource.data.name is string
-        && request.resource.data.email is string
-        && request.resource.data.phone is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 200
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.department is string
+        && request.resource.data.message is string && request.resource.data.message.size() <= 2000
         && request.resource.data.status == 'pending';
       allow update, delete: if isStaff();
     }
@@ -128,14 +139,17 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasAll([
         'name', 'email', 'subject', 'message', 'createdAt'
       ]) && request.resource.data.name is string
-        && request.resource.data.email is string;
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 200
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.subject is string && request.resource.data.subject.size() <= 300
+        && request.resource.data.message is string && request.resource.data.message.size() <= 2000;
       allow update, delete: if isStaff();
     }
 
     // ADMIN ONLY
     match /staff/{doc} {
       allow read: if request.auth != null && (request.auth.uid == doc || isStaff());
-      allow write: if isAdmin() || (request.auth != null && request.auth.uid == doc && !exists(/databases/$(database)/documents/staff/$(request.auth.uid)));
+      allow write: if isAdmin();
     }
   }
 }

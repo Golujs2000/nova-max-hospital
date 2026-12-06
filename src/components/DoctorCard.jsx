@@ -80,11 +80,6 @@ export default function DoctorCard({ doc, accent }) {
                 </span>
               )}
             </div>
-            {doc.consultationFee && (
-              <span className="text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-[5px]">
-                Fee: ₹{doc.consultationFee}
-              </span>
-            )}
           </div>
 
           <h3 className="font-heading font-black text-navy-800 text-2xl md:text-3xl leading-tight mb-2 tracking-tight group-hover:text-primary-600 transition-colors">
