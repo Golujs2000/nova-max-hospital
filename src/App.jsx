@@ -14,46 +14,64 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useVisitTracker } from './hooks/useVisitTracker'
 
+// Recover cleanly when a deploy invalidates old lazy-loaded chunk hashes
+function lazyWithRetry(importer) {
+  return lazy(async () => {
+    try {
+      const mod = await importer()
+      sessionStorage.removeItem('nmh_chunk_reload')
+      return mod
+    } catch (err) {
+      if (!sessionStorage.getItem('nmh_chunk_reload')) {
+        sessionStorage.setItem('nmh_chunk_reload', '1')
+        window.location.reload()
+        return new Promise(() => {})
+      }
+      throw err
+    }
+  })
+}
+
 // Layout & Route Guards
 import PublicLayout from './components/PublicLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 
 // ── Public Pages ─────────────────────────────────────────────
 import Home from './pages/Home'
-const About = lazy(() => import('./pages/About'))
-const Category = lazy(() => import('./pages/Category'))
-const Doctors = lazy(() => import('./pages/Doctors'))
-const DoctorProfile = lazy(() => import('./pages/DoctorProfile'))
-const Gallery = lazy(() => import('./pages/Gallery'))
-const Blog = lazy(() => import('./pages/Blog'))
-const BlogPost = lazy(() => import('./pages/BlogPost'))
-const Contact = lazy(() => import('./pages/Contact'))
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
-const HospitalServiceDetail = lazy(() => import('./pages/HospitalServiceDetail'))
-const TreatmentDetail = lazy(() => import('./pages/TreatmentDetail'))
-const BookAppointment = lazy(() => import('./pages/BookAppointment'))
-const AppointmentSuccess = lazy(() => import('./pages/AppointmentSuccess'))
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
-const Terms = lazy(() => import('./pages/Terms'))
-const DataDeletion = lazy(() => import('./pages/DataDeletion'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const DrSinhaBoringCanalRoad = lazy(() => import('./pages/DrSinhaBoringCanalRoad'))
+const About = lazyWithRetry(() => import('./pages/About'))
+const Category = lazyWithRetry(() => import('./pages/Category'))
+const Doctors = lazyWithRetry(() => import('./pages/Doctors'))
+const DoctorProfile = lazyWithRetry(() => import('./pages/DoctorProfile'))
+const Gallery = lazyWithRetry(() => import('./pages/Gallery'))
+const Blog = lazyWithRetry(() => import('./pages/Blog'))
+const BlogPost = lazyWithRetry(() => import('./pages/BlogPost'))
+const Contact = lazyWithRetry(() => import('./pages/Contact'))
+const ServiceDetail = lazyWithRetry(() => import('./pages/ServiceDetail'))
+const HospitalServiceDetail = lazyWithRetry(() => import('./pages/HospitalServiceDetail'))
+const TreatmentDetail = lazyWithRetry(() => import('./pages/TreatmentDetail'))
+const BookAppointment = lazyWithRetry(() => import('./pages/BookAppointment'))
+const AppointmentSuccess = lazyWithRetry(() => import('./pages/AppointmentSuccess'))
+const PrivacyPolicy = lazyWithRetry(() => import('./pages/PrivacyPolicy'))
+const Terms = lazyWithRetry(() => import('./pages/Terms'))
+const DataDeletion = lazyWithRetry(() => import('./pages/DataDeletion'))
+const NotFound = lazyWithRetry(() => import('./pages/NotFound'))
+const DrSinhaBoringCanalRoad = lazyWithRetry(() => import('./pages/DrSinhaBoringCanalRoad'))
 
 // ── Admin Pages (Lazy Loaded to improve public bundle size & speed) ──
-const AdminLayout = lazy(() => import('./components/admin/AdminLayout'))
-const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
-const AdminAppointments = lazy(() => import('./pages/admin/AdminAppointments'))
-const AdminCalls = lazy(() => import('./pages/admin/AdminCalls'))
-const AdminTraffic = lazy(() => import('./pages/admin/AdminTraffic'))
-const AdminDoctors = lazy(() => import('./pages/admin/AdminDoctors'))
-const AdminBlog = lazy(() => import('./pages/admin/AdminBlog'))
-const AdminGallery = lazy(() => import('./pages/admin/AdminGallery'))
-const AdminMessages = lazy(() => import('./pages/admin/AdminMessages'))
-const AdminStaff = lazy(() => import('./pages/admin/AdminStaff'))
-const AdminCategory = lazy(() => import('./pages/admin/AdminCategory'))
-const AdminTreatments = lazy(() => import('./pages/admin/AdminTreatments'))
-const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
+const AdminLayout = lazyWithRetry(() => import('./components/admin/AdminLayout'))
+const AdminLogin = lazyWithRetry(() => import('./pages/admin/AdminLogin'))
+const AdminDashboard = lazyWithRetry(() => import('./pages/admin/AdminDashboard'))
+const AdminAppointments = lazyWithRetry(() => import('./pages/admin/AdminAppointments'))
+const AdminCalls = lazyWithRetry(() => import('./pages/admin/AdminCalls'))
+const AdminTraffic = lazyWithRetry(() => import('./pages/admin/AdminTraffic'))
+const AdminDoctors = lazyWithRetry(() => import('./pages/admin/AdminDoctors'))
+const AdminBlog = lazyWithRetry(() => import('./pages/admin/AdminBlog'))
+const AdminGallery = lazyWithRetry(() => import('./pages/admin/AdminGallery'))
+const AdminMessages = lazyWithRetry(() => import('./pages/admin/AdminMessages'))
+const AdminStaff = lazyWithRetry(() => import('./pages/admin/AdminStaff'))
+const AdminCategory = lazyWithRetry(() => import('./pages/admin/AdminCategory'))
+const AdminTreatments = lazyWithRetry(() => import('./pages/admin/AdminTreatments'))
+const AdminSettings = lazyWithRetry(() => import('./pages/admin/AdminSettings'))
 
 // Inner component so useVisitTracker runs inside BrowserRouter context
 function AppRoutes() {

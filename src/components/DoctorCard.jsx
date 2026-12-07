@@ -15,11 +15,11 @@ export default function DoctorCard({ doc, accent }) {
   const isOb = resolvedAccent === 'rose'
 
   return (
-    <div className="bg-white rounded-[5px] border border-gray-100 shadow-sm hover:shadow-md overflow-hidden flex flex-col md:flex-row group hover:-translate-y-1 transition-all duration-300 p-4 md:p-6 gap-4 md:gap-8 w-full">
+    <div className="bg-white rounded-2xl border border-primary-100/70 shadow-card hover:shadow-card-hover overflow-hidden flex flex-col md:flex-row group hover:-translate-y-1 transition-all duration-300 p-4 md:p-6 gap-4 md:gap-8 w-full">
 
       {/* Left Column — Portrait & Buttons */}
       <div className="w-full md:w-[240px] shrink-0 flex flex-col gap-4">
-        <div className="w-full aspect-[4/3] md:aspect-[4/5] bg-slate-50 overflow-hidden rounded-[5px] border border-gray-100 relative flex items-center justify-center shrink-0">
+        <div className="w-full aspect-[4/3] md:aspect-[4/5] bg-slate-50 overflow-hidden rounded-xl border border-gray-100 relative flex items-center justify-center shrink-0">
           {doc.image ? (
             <img
               src={doc.image}
@@ -42,21 +42,21 @@ export default function DoctorCard({ doc, accent }) {
           <Link
             to={`/book-appointment?doctor=${encodeURIComponent(doc.name)}&dept=${encodeURIComponent(doc.specialty)}`}
             aria-label={`Book appointment with ${doc.name}`}
-            className="w-full text-center py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm"
           >
             <FiCalendar className="w-3.5 h-3.5" /> Book Appointment
           </Link>
           <a
             href={`tel:${doc.phone || siteData.contact.phone}`}
             aria-label={`Call ${doc.name}`}
-            className="w-full text-center py-3 bg-accent-600 hover:bg-accent-700 text-white font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 bg-accent-600 hover:bg-accent-700 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm"
           >
             <FiPhone className="w-3.5 h-3.5 animate-pulse" /> Call: {doc.phone || siteData.contact.phone}
           </a>
           <Link
             to={`/doctors/${doc.slug || doc.id}`}
             aria-label={`View full profile of ${doc.name}`}
-            className="w-full text-center py-3 border border-primary-600 text-primary-600 hover:bg-primary-50 font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 border border-primary-600 text-primary-600 hover:bg-primary-50 font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5"
           >
             View Profile <FiChevronRight className="w-3.5 h-3.5" />
           </Link>
@@ -96,7 +96,7 @@ export default function DoctorCard({ doc, accent }) {
           </p>
 
           {/* Quick Info Highlights */}
-          <div className="bg-slate-50 border border-gray-100 rounded-[5px] p-4 mb-4">
+          <div className="bg-slate-50 border border-gray-100 rounded-xl p-4 mb-4">
             <ul className="text-xs font-bold text-navy-800 space-y-2.5">
               {doc.qualification && (
                 <li className="flex items-start gap-2">
@@ -139,21 +139,21 @@ export default function DoctorCard({ doc, accent }) {
           <Link
             to={`/book-appointment?doctor=${encodeURIComponent(doc.name)}&dept=${encodeURIComponent(doc.specialty)}`}
             aria-label={`Book appointment with ${doc.name}`}
-            className="w-full text-center py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm"
           >
             <FiCalendar className="w-3.5 h-3.5" /> Book Appointment
           </Link>
           <a
             href={`tel:${doc.phone || siteData.contact.phone}`}
             aria-label={`Call ${doc.name}`}
-            className="w-full text-center py-3 bg-accent-600 hover:bg-accent-700 text-white font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 bg-accent-600 hover:bg-accent-700 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm"
           >
             <FiPhone className="w-3.5 h-3.5 animate-pulse" /> Call: {doc.phone || siteData.contact.phone}
           </a>
           <Link
             to={`/doctors/${doc.slug || doc.id}`}
             aria-label={`View full profile of ${doc.name}`}
-            className="w-full text-center py-3 border border-primary-600 text-primary-600 hover:bg-primary-50 font-bold rounded-[5px] text-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full text-center py-3 border border-primary-600 text-primary-600 hover:bg-primary-50 font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5"
           >
             View Profile <FiChevronRight className="w-3.5 h-3.5" />
           </Link>

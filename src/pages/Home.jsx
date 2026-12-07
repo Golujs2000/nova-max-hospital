@@ -36,7 +36,7 @@ const hospitalSchema = {
     addressCountry: 'IN',
   },
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '09:00', closes: '17:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
   ],
   medicalSpecialty: [],
   availableService: [],
@@ -90,12 +90,11 @@ export default function Home() {
       {/* 4. Featured Doctors */}
       <FeaturedDoctors />
 
-      {/* 5. Book Appointment — Blue stacked panel */}
-      <section id="book-appointment" className="relative overflow-hidden bg-primary-700">
+      {/* 5. Book Appointment — Deep Navy #0B2D6B Panel */}
+      <section id="book-appointment" className="relative overflow-hidden bg-navy-800">
         {/* Decorative circles */}
-        <div className="absolute top-0 left-0 w-80 h-80 rounded-full bg-primary-600/50 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-primary-800/50 translate-x-1/3 translate-y-1/3 pointer-events-none" />
-        <div className="absolute top-1/2 right-1/4 w-40 h-40 rounded-full bg-primary-500/30 pointer-events-none" />
+        <div className="absolute top-0 left-0 w-80 h-80 rounded-full bg-primary-600/20 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-primary-600/15 translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
         <div className="container-max px-4 md:px-8 py-16 md:py-24 relative z-10">
           
@@ -134,13 +133,15 @@ export default function Home() {
 
               {/* Emergency hotline */}
               <div className="bg-white/10 border border-white/20 rounded-2xl p-6 backdrop-blur-sm flex flex-col justify-center">
-                <p className="text-xs font-bold tracking-widest text-primary-200 uppercase mb-2">Emergency Hotline</p>
-                <a href={`tel:${siteData.contact.phone}`}
-                  className="text-2xl md:text-3xl font-black text-white hover:text-accent-300 transition-colors block"
+                <p className="text-xs font-bold tracking-widest text-medical-red bg-white px-2.5 py-0.5 rounded-full w-fit uppercase mb-3">
+                  24×7 Emergency Hotline
+                </p>
+                <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`}
+                  className="text-2xl md:text-3xl font-black text-white hover:text-primary-200 transition-colors block"
                 >
                   {siteData.contact.phone}
                 </a>
-                <p className="text-white/60 text-xs mt-2">Available 24 / 7 · Immediate Response</p>
+                <p className="text-white/80 text-xs mt-2">Available 24 Hours · Immediate Response</p>
               </div>
             </div>
           </motion.div>
@@ -224,7 +225,7 @@ export default function Home() {
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-800 text-sm mb-0.5">{label}</h4>
+                    <h3 className="font-semibold text-navy-800 text-sm mb-0.5">{label}</h3>
                     {isPhones ? (
                       <div className="flex flex-col gap-1">
                         {value.map((ph) => (

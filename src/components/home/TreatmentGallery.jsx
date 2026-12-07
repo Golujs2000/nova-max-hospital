@@ -61,68 +61,38 @@ function Lightbox({ images, index, onClose }) {
   )
 }
 
-// ── Default Fallback Images ────────────────────────────────────
+// ── Default Fallback Images (verified local assets) ─────────────
 const DEFAULT_IMAGES = [
   {
     id: 'def-1',
-    image: '/gallery/hospital_ot.webp',
-    title: 'State-of-the-Art OT'
+    image: '/Infrastructure/operation-theatre.webp',
+    title: 'Modular Operation Theatre'
   },
   {
     id: 'def-2',
-    image: '/gallery/hospital_icu.webp',
+    image: '/Infrastructure/icu-ward-beds.jfif',
     title: 'Intensive Care Unit (ICU)'
   },
   {
     id: 'def-3',
-    image: '/gallery/hospital_pathology.webp',
-    title: 'Pathology Diagnostics'
+    image: '/Infrastructure/laparoscopic-surgery-in-progress.webp',
+    title: 'Advanced Laparoscopy'
   },
   {
     id: 'def-4',
-    image: '/gallery/hospital_ultrasound.webp',
-    title: 'Advanced Ultrasound'
+    image: '/Infrastructure/c-arm-xray-machine.webp',
+    title: 'C-Arm & Digital Imaging'
   },
   {
     id: 'def-5',
-    image: '/gallery/hospital_emergency.webp',
-    title: '24/7 Trauma Care'
+    image: '/Infrastructure/opd-examination-room.webp',
+    title: '24/7 OPD & Consultation'
   },
   {
     id: 'def-6',
-    image: '/gallery/hospital_dialysis.webp',
-    title: 'Dialysis Unit'
+    image: '/Infrastructure/hospital-waiting-lobby.webp',
+    title: 'Patient Waiting Lounge'
   },
-  {
-    id: 'def-7',
-    image: '/gallery/hospital_ward.webp',
-    title: 'Patient AC Ward'
-  },
-  {
-    id: 'def-8',
-    image: '/gallery/hospital_xray.webp',
-    title: 'Digital X-Ray'
-  },
-  {
-    id: 'def-9',
-    image: '/gallery/hospital_ecg.webp',
-    title: 'ECG & 2D Echo'
-  },
-  {
-    id: 'def-10',
-    image: '/gallery/hospital_maternity.webp',
-    title: 'Maternity & Gynecology'
-  },
-  {
-    id: 'def-11',
-    image: '/gallery/hospital_opd.webp',
-    title: 'Modern OPD'
-  },
-  {
-    id: 'def-12',
-    image: '/gallery/hospital_ambulance.webp',
-    title: 'Ambulance Service'
-  }
 ]
 
 // ── Main ──────────────────────────────────────────────────────

@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom'
 import { siteData } from '../../data/siteData'
 
 const features = [
-  { icon: FiHeart,     title: 'Comprehensive Care',    desc: 'Holistic treatment covering all medical specialties under one roof.' },
-  { icon: FiUsers,     title: 'Qualified Doctors',     desc: 'Expert physicians and surgeons with proven track records.' },
-  { icon: FiClock,     title: '24/7 Emergency',        desc: 'Round-the-clock ICU, emergency trauma and OPD services.' },
-  { icon: FiCreditCard,title: 'Affordable Prices',     desc: 'World-class healthcare accessible at reasonable costs.' },
-  { icon: FiShield,    title: 'Professional Staff',    desc: 'Trained nurses and dedicated care team always on duty.' },
-  { icon: FiThumbsUp,  title: '5000+ Happy Patients',  desc: 'Trusted by thousands of patients across Bihar & beyond.' },
+  { icon: FiHeart,     title: 'Comprehensive Care',    desc: 'Holistic treatment covering all medical specialties under one roof.', badge: 'bg-medical-ice text-primary-600' },
+  { icon: FiUsers,     title: '9+ Specialist Doctors', desc: 'Expert physicians and surgeons with proven clinical track records.', badge: 'bg-medical-ice text-navy-800' },
+  { icon: FiClock,     title: '24/7 Emergency & ICU',  desc: 'Round-the-clock ICU, emergency trauma and 24-hour OPD services.', badge: 'bg-medical-redSoft text-medical-red' },
+  { icon: FiCreditCard,title: 'Accessible Care',       desc: 'World-class surgical and diagnostic care accessible to every family.', badge: 'bg-medical-greenSoft text-medical-green' },
+  { icon: FiShield,    title: 'Trained Care Team',     desc: 'Dedicated nursing staff and ICU technicians always on duty.', badge: 'bg-medical-ice text-primary-600' },
+  { icon: FiThumbsUp,  title: '5,000+ Happy Patients', desc: 'Trusted by thousands of patients across Patna, Bihar & beyond.', badge: 'bg-medical-greenSoft text-medical-green' },
 ]
 
 export default function WhyChooseUs() {
@@ -51,7 +51,7 @@ export default function WhyChooseUs() {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-                className="absolute top-1/2 -right-8 -translate-y-1/2 bg-white rounded-2xl px-4 py-3 shadow-card-hover border border-primary-100 z-10"
+                className="absolute top-1/2 right-2 md:-right-8 -translate-y-1/2 bg-white rounded-2xl px-4 py-3 shadow-card-hover border border-primary-100 z-10"
               >
                 <p className="font-heading font-black text-2xl text-primary-600 leading-none">{siteData.founded}</p>
                 <p className="text-[10px] text-gray-500 font-medium">Est. Year</p>
@@ -91,8 +91,8 @@ export default function WhyChooseUs() {
                     className="flex items-start gap-4 group p-4 rounded-xl hover:bg-primary-50 transition-colors duration-300"
                   >
                     {/* Square icon card */}
-                    <div className="w-12 h-12 shrink-0 rounded-xl bg-primary-100 border border-primary-200 flex items-center justify-center group-hover:bg-primary-600 group-hover:border-primary-600 transition-all duration-300 shadow-sm">
-                      <Icon className="w-5 h-5 text-primary-600 group-hover:text-white transition-colors duration-300" />
+                    <div className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center transition-all duration-300 shadow-sm ${feature.badge || 'bg-medical-ice text-primary-600'}`}>
+                      <Icon className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-heading font-bold text-navy-800 text-sm mb-1">

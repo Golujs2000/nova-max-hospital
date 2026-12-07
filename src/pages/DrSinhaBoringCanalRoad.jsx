@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiPhone, FiMail, FiMapPin, FiClock, FiAward, FiCheckCircle, FiChevronDown, FiActivity, FiShield } from 'react-icons/fi'
+import { FiPhone, FiMapPin, FiClock, FiAward, FiChevronDown, FiActivity, FiShield } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import { siteData } from '../data/siteData'
@@ -96,7 +96,7 @@ export default function DrSinhaBoringCanalRoad() {
     },
     {
       q: 'How can I book an appointment with Dr. M. K. Sinha?',
-      a: 'You can book an appointment by calling the clinic directly at 07250520694, chatting with us on WhatsApp at +91 93340 97925, or using our online booking form on the Nova Max Hospital portal.',
+      a: `You can book an appointment by calling the clinic directly at ${siteData.contact.phone}, chatting with us on WhatsApp at +${siteData.contact.whatsapp}, or using our online booking form on the Nova Max Hospital portal.`,
     },
     {
       q: 'Is there parking available at the Boring Canal Road clinic?',
@@ -217,7 +217,7 @@ export default function DrSinhaBoringCanalRoad() {
                 href={`https://wa.me/${siteData.contact.whatsapp}?text=${encodeURIComponent("Hello Dr. M. K. Sinha, I want to book an appointment at your Boring Canal Road clinic.")}`}
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl px-6 py-3.5 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 shadow-md shadow-emerald-500/10"
+                className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-full px-6 py-3.5 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 shadow-md shadow-emerald-500/10"
               >
                 <FaWhatsapp className="w-5 h-5" /> WhatsApp Booking
               </a>

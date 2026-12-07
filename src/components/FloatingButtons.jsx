@@ -66,7 +66,7 @@ export default function FloatingButtons() {
  
       {/* ── Call Button ── */}
       <motion.a
-        href={`tel:${siteData.contact.phone}`}
+        href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`}
         title="Call Nova Max Hospital"
         aria-label="Call Nova Max Hospital direct line"
         initial={{ opacity: 0, scale: 0.7 }}

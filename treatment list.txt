@@ -6,9 +6,9 @@
 ================================================================
 
 🫘 Urology & Kidney Stone Care
-- Kidney Stone Treatment (URS / PCNL)
-- Prostate Surgery (TURP)
-- UTI & Bladder Care
+- Kidney Stone Treatment (URS / PCNL — गुर्दे की पथरी)
+- Prostate Surgery (TURP — प्रोस्टेट की सर्जरी)
+- UTI & Bladder Care (पेशाब में संक्रमण एवं मूत्राशय)
 - Circumcision & Hydrocele Surgery
 - UTI, Bladder & Hydrocele Care
 - Ureteroscopy (URS) & Laser Lithotripsy
@@ -17,9 +17,9 @@
 - Stone Prevention & Medical Therapy
 
 🔬 Advanced Laparoscopy
-- Laparoscopic Cholecystectomy (Gallstone Removal)
-- Laparoscopic Hernia Repair (TEP/TAPP)
-- Laparoscopic Appendectomy
+- Laparoscopic Cholecystectomy (Gallstone / पित्त की थैली की पथरी)
+- Laparoscopic Hernia Repair (TEP/TAPP — हर्निया)
+- Laparoscopic Appendectomy (अपेंडिक्स)
 - Diagnostic Laparoscopy
 - Ovarian Cyst Removal (Laparoscopy)
 - Uterus Removal / Hysterectomy (Laparoscopy)
@@ -43,9 +43,9 @@
 - Hernia Repair Surgery (Open / Laparoscopic)
 - Abscess Drainage & Wound Care
 - Lipoma & Sebaceous Cyst Removal
-- Piles / Hemorrhoids (Laser & Stapled Surgery)
-- Anal Fissure Repair
-- Fistula-in-Ano Surgery (Fistulotomy / LIFT)
+- Piles / Hemorrhoids (Laser & Stapled Surgery — बवासीर)
+- Anal Fissure Repair (फिशर)
+- Fistula-in-Ano Surgery (Fistulotomy / LIFT — भगंदर)
 - Thyroid Surgery (Thyroidectomy)
 - AV Fistula Surgery (Dialysis Access)
 

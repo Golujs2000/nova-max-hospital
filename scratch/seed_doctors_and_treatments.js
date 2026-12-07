@@ -52,8 +52,8 @@ const NEW_DEPARTMENTS = [
     collection: 'surgicalServices',
     description: 'Comprehensive bone, joint, fracture, trauma, and sports injury care.',
     treatments: [
-      { name: 'Fracture & Trauma Care', slug: 'fracture-trauma-care', description: '24/7 emergency fracture stabilization, casting, and surgical fixation.' },
-      { name: 'Joint Pain & Arthritis Management', slug: 'joint-pain-arthritis', description: 'Medical and interventional care for knee, hip, and shoulder arthritis.' },
+      { name: 'Fracture & Trauma Care (हड्डी टूटना एवं ट्रॉमा)', slug: 'fracture-trauma-care', description: '24/7 emergency fracture stabilization, casting, and surgical fixation.' },
+      { name: 'Joint Pain & Arthritis Management (जोड़ों का दर्द एवं गठिया)', slug: 'joint-pain-arthritis', description: 'Medical and interventional care for knee, hip, and shoulder arthritis.' },
       { name: 'Total Knee & Hip Replacement Consultation', slug: 'joint-replacement-consultation', description: 'Evaluation and surgical planning for joint replacement.' },
       { name: 'Arthroscopy & Sports Injury Care', slug: 'arthroscopy-sports-injury', description: 'Minimally invasive ligament and joint injury treatment.' },
       { name: 'Spine & Back Pain Care', slug: 'spine-back-pain-care', description: 'Diagnosis and management of chronic back pain and spondylosis.' },
@@ -128,8 +128,8 @@ const NEW_DEPARTMENTS = [
     collection: 'surgicalServices',
     description: 'Complete women’s healthcare, maternity, high-risk pregnancy, and laparoscopic gynaecology.',
     treatments: [
-      { name: 'Antenatal & High-Risk Pregnancy Care', slug: 'antenatal-high-risk-pregnancy', description: 'Comprehensive prenatal monitoring and high-risk obstetric management.' },
-      { name: 'Normal & Caesarean Delivery', slug: 'normal-caesarean-delivery', description: 'Safe 24/7 maternity and delivery services with neonatal support.' },
+      { name: 'Antenatal & High-Risk Pregnancy Care (गर्भावस्था एवं प्रसूति देखभाल)', slug: 'antenatal-high-risk-pregnancy', description: 'Comprehensive prenatal monitoring and high-risk obstetric management.' },
+      { name: 'Normal & Caesarean Delivery (सामान्य एवं सिजेरियन प्रसव)', slug: 'normal-caesarean-delivery', description: 'Safe 24/7 maternity and delivery services with neonatal support.' },
       { name: 'PCOS / PCOD & Menstrual Disorder Care', slug: 'pcos-menstrual-care', description: 'Hormonal evaluation and personalized management for menstrual health.' },
       { name: 'Laparoscopic Hysterectomy & Ovarian Cyst Removal', slug: 'laparoscopic-gynae-surgery', description: 'Minimally invasive gynaecological surgeries for faster recovery.' },
       { name: 'Infertility Evaluation & Uro-Gynaecology', slug: 'infertility-uro-gynaecology', description: 'Fertility workup and pelvic floor / urinary incontinence care.' },
@@ -143,8 +143,8 @@ const NEW_DEPARTMENTS = [
     collection: 'surgicalServices',
     description: 'Advanced brain, spine, and trauma neurosurgical care.',
     treatments: [
-      { name: 'Brain & Spine Trauma Surgery', slug: 'brain-spine-trauma-surgery', description: '24/7 emergency neurosurgical care for head and spinal injuries.' },
-      { name: 'Slip Disc / Sciatica & Spine Decompression', slug: 'slip-disc-spine-decompression', description: 'Microsurgical and conservative management for disc prolapse and sciatica.' },
+      { name: 'Brain & Spine Trauma Surgery (मस्तिष्क एवं रीढ़ की सर्जरी)', slug: 'brain-spine-trauma-surgery', description: '24/7 emergency neurosurgical care for head and spinal injuries.' },
+      { name: 'Slip Disc / Sciatica & Spine Decompression (स्लिप डिस्क / कमर दर्द)', slug: 'slip-disc-spine-decompression', description: 'Microsurgical and conservative management for disc prolapse and sciatica.' },
       { name: 'Brain Tumour Evaluation & Surgery', slug: 'brain-tumour-surgery', description: 'Comprehensive diagnostic workup and microsurgical tumour excision.' },
       { name: 'Stroke & Neurocritical Care', slug: 'stroke-neurocritical-care', description: 'Rapid neurological stabilization and ICU monitoring for stroke.' },
       { name: 'Headache, Epilepsy & Nerve Compression Care', slug: 'headache-epilepsy-nerve-care', description: 'Evaluation and targeted treatment for neurological and nerve disorders.' },

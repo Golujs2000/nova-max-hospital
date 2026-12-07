@@ -106,7 +106,7 @@ export default function Testimonials() {
   const next = () => setActive((a) => (a === totalPages - 1 ? 0 : a + 1))
 
   return (
-    <section className="relative section-padding overflow-hidden" style={{ backgroundColor: '#e8f4fd' }}>
+    <section className="relative section-padding overflow-hidden section-bg-light">
 
       {/* Decorative quote in background */}
       <div className="absolute top-8 right-8 md:right-20 text-[14rem] font-serif text-primary-600/[0.04] leading-none select-none pointer-events-none">❝</div>

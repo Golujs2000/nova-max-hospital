@@ -7,7 +7,7 @@ export default function FeaturedDoctors() {
   const { doctors: featured, loading } = useFeaturedDoctors()
 
   return (
-    <section className="py-16 md:py-24 border-t border-primary-100/40" style={{ backgroundColor: '#f0f8ff' }}>
+    <section className="py-16 md:py-24 border-t border-primary-100/40 section-bg-lighter">
       <div className="container-max px-4 md:px-8">
         
         {/* Header */}
@@ -44,8 +44,8 @@ export default function FeaturedDoctors() {
         ) : featured.length === 0 ? (
           <div className="text-center text-gray-500 py-10">No featured doctors configured.</div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {featured.slice(0, 3).map((doc, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featured.slice(0, 6).map((doc, i) => (
               <motion.div
                 key={doc.id}
                 initial={{ opacity: 0, y: 24 }}
@@ -104,7 +104,7 @@ export default function FeaturedDoctors() {
                     )}
                   </div>
                   {/* Specialty badge top */}
-                  <div className="absolute top-3 right-3 bg-primary-600 text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-wider">
+                  <div className="absolute top-3 right-3 bg-navy-800 text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-wider">
                     {doc.specialty || 'Specialist'}
                   </div>
                 </div>
@@ -117,7 +117,7 @@ export default function FeaturedDoctors() {
                     </h3>
                   </Link>
                   {(doc.qualification || doc.experience) && (
-                    <p className="text-gray-400 text-xs mb-3">
+                    <p className="text-gray-500 text-xs mb-3 line-clamp-2">
                       {[doc.qualification, doc.experience ? `${doc.experience}+ yrs exp.` : ''].filter(Boolean).join(' · ')}
                     </p>
                   )}
@@ -141,7 +141,7 @@ export default function FeaturedDoctors() {
           className="text-center mt-12"
         >
           <Link to="/doctors" className="btn-secondary">
-            View All Doctors <FiArrowRight className="w-4 h-4" />
+            View All 9+ Doctors <FiArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
 

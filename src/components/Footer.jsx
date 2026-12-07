@@ -71,21 +71,21 @@ export default function Footer() {
       {/* — Top Call to Action Row — */}
       <div className="bg-primary-600">
         <div className="container-max px-4 md:px-8 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left text-white divide-y md:divide-y-0 md:divide-x divide-primary-500/50">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left text-white divide-y md:divide-y-0 md:divide-x divide-white/20">
             
             {/* Emergency Helpline */}
             <div className="md:pr-8 pt-4 md:pt-0">
-              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-4">24/7 Emergency Helpline</h2>
-              <p className="text-white/90 text-sm mb-3">For immediate medical assistance, call our emergency ward.</p>
-              <a href={`tel:${siteData.contact.phone}`} aria-label={`Call emergency line ${siteData.contact.phone}`} className="inline-block bg-white text-primary-700 px-6 py-2.5 font-black text-sm tracking-widest hover:bg-primary-50 transition-colors rounded-full shadow-md">
-                CALL {siteData.contact.phone}
+              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-3 text-white">24×7 Emergency Helpline</h2>
+              <p className="text-white/90 text-sm mb-4">For immediate medical assistance, call our emergency ward anytime.</p>
+              <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`} aria-label={`Call emergency line ${siteData.contact.phone}`} className="inline-flex items-center gap-2 bg-medical-red text-white px-6 py-2.5 font-bold text-sm tracking-wide hover:opacity-90 transition-opacity rounded-full shadow-md">
+                <FiPhone className="w-4 h-4" /> CALL {siteData.contact.phone}
               </a>
             </div>
 
             {/* Map */}
             <div className="md:px-8 pt-6 md:pt-0 flex flex-col items-center md:items-start justify-center">
-              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-4">Branch On The Map</h2>
-              <a href={siteData.social?.googleMaps || '#'} target="_blank" rel="noopener noreferrer" aria-label="View Nova Max Hospital directions on Google Maps" className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-white hover:underline uppercase tracking-wide">
+              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-3 text-white">Branch On The Map</h2>
+              <a href={siteData.mapLink || '#'} target="_blank" rel="noopener noreferrer" aria-label="View Nova Max Hospital directions on Google Maps" className="inline-flex items-center gap-2 text-sm text-white/95 hover:text-white hover:underline uppercase tracking-wide font-semibold">
                 <FiMapPin className="w-4 h-4" />
                 View Map Directions
               </a>
@@ -93,8 +93,8 @@ export default function Footer() {
 
             {/* Doctors */}
             <div className="md:pl-8 pt-6 md:pt-0 flex flex-col items-center md:items-start justify-center">
-              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-4">Meet Our Doctors</h2>
-              <Link to="/doctors" aria-label="View all doctors at Nova Max Hospital" className="inline-block bg-white text-primary-700 px-6 py-2.5 font-bold text-xs tracking-wider hover:bg-primary-50 transition-colors rounded-full shadow-md">
+              <h2 className="font-heading font-bold text-lg uppercase tracking-wider mb-3 text-white">Meet Our 9+ Doctors</h2>
+              <Link to="/doctors" aria-label="View all doctors at Nova Max Hospital" className="inline-block bg-white text-navy-800 px-6 py-2.5 font-bold text-xs tracking-wider hover:bg-medical-ice transition-colors rounded-full shadow-md">
                 VIEW ALL DOCTORS
               </Link>
             </div>
@@ -103,7 +103,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="bg-navy-900">
+      <div className="bg-navy-800">
         {/* — Row 1: Brand / Quick Links / Contact — */}
         <div className="container-max px-4 md:px-8 pt-14 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">

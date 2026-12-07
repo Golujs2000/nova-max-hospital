@@ -18,7 +18,7 @@ import { siteData } from '../data/siteData'
 export default function AppointmentSuccess() {
   const { state } = useLocation()
 
-  const { bookingId, name, parentName, department, doctorName, date, mode, whatsappUrl } = state || {}
+  const { bookingId, name, parentName, department, doctorName, date, timeSlot, mode, whatsappUrl } = state || {}
 
   useEffect(() => {
     if (whatsappUrl) {
@@ -121,6 +121,12 @@ export default function AppointmentSuccess() {
                 {date ? formatDate(new Date(date)) : '—'}
               </span>
             </div>
+            {timeSlot && (
+              <div className="flex items-center justify-between">
+                <span className="text-gray-500 text-sm">Time Slot</span>
+                <span className="font-semibold text-navy-800 text-sm">{timeSlot}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <span className="text-gray-500 text-sm">Status</span>
               <span className="badge bg-yellow-100 text-yellow-800 text-xs">Pending Confirmation</span>

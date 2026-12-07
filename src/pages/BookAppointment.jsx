@@ -41,13 +41,11 @@ export default function BookAppointment() {
       {/* Hero */}
       <section className="page-hero text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container-max">
-          <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Book an Appointment</h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
-            Fill in the form below and our team will confirm your appointment within 30 minutes.
+          <span className="badge mb-4">24 Hours Booking &amp; Emergency Support</span>
+          <h1 className="font-heading text-4xl md:text-5xl font-black text-navy-900 mb-4">Book an Appointment</h1>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+            Select your department, specialist doctor, and preferred 24-hour slot. Our team confirms within 30 minutes.
           </p>
-          <div className="mt-4 inline-block bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white/90 text-sm font-medium">
-            Please book your appointment at least 48 hours in advance.
-          </div>
         </motion.div>
       </section>
 
@@ -72,15 +70,15 @@ export default function BookAppointment() {
                 <FiClock className="w-5 h-5 text-primary-600" />
               </div>
               <div className="w-full">
-                <h4 className="font-heading font-bold text-navy-800 text-sm mb-2">OPD Hours</h4>
+                <h4 className="font-heading font-bold text-navy-800 text-sm mb-2">Hospital &amp; OPD Hours</h4>
                 <div className="space-y-1 text-xs text-gray-600">
                   <div className="flex justify-between">
-                    <span>Mon – Sat</span>
-                    <span className="font-semibold text-navy-800">9:00 AM – 5:00 PM</span>
+                    <span>Monday – Sunday</span>
+                    <span className="font-semibold text-emerald-700">Open 24 Hours</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Sunday</span>
-                    <span className="font-semibold text-red-500">Closed</span>
+                    <span>Emergency &amp; ICU</span>
+                    <span className="font-semibold text-primary-700">24×7 Available</span>
                   </div>
                 </div>
               </div>
