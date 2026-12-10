@@ -1,10 +1,23 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { useFeaturedDoctors } from '../../hooks/useDoctors'
+import { useDoctors } from '../../hooks/useDoctors'
 import { FiFacebook, FiTwitter, FiInstagram, FiArrowRight, FiUser } from 'react-icons/fi'
 
 export default function FeaturedDoctors() {
-  const { doctors: featured, loading } = useFeaturedDoctors()
+  const { doctors, loading } = useDoctors()
+  const orderedDoctors = useMemo(() => {
+    const sorted = [...doctors].sort((a, b) => {
+      const aLead = a.slug === 'dr-m-k-sinha' || a.name?.toLowerCase().includes('m. k. sinha')
+      const bLead = b.slug === 'dr-m-k-sinha' || b.name?.toLowerCase().includes('m. k. sinha')
+      if (aLead && !bLead) return -1
+      if (!aLead && bLead) return 1
+      if (a.featured && !b.featured) return -1
+      if (!a.featured && b.featured) return 1
+      return 0
+    })
+    return sorted.slice(0, 9)
+  }, [doctors])
 
   return (
     <section className="py-16 md:py-24 border-t border-primary-100/40 section-bg-lighter">
@@ -41,11 +54,11 @@ export default function FeaturedDoctors() {
               </div>
             ))}
           </div>
-        ) : featured.length === 0 ? (
-          <div className="text-center text-gray-500 py-10">No featured doctors configured.</div>
+        ) : orderedDoctors.length === 0 ? (
+          <div className="text-center text-gray-500 py-10">No doctors configured.</div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featured.slice(0, 6).map((doc, i) => (
+            {orderedDoctors.map((doc, i) => (
               <motion.div
                 key={doc.id}
                 initial={{ opacity: 0, y: 24 }}

@@ -16,6 +16,7 @@ import {
 import toast from 'react-hot-toast'
 import { getDoctors, addDoctor, updateDoctor, deleteDoctor } from '../../services/doctors'
 import { getDepartments } from '../../services/categories'
+import { syncRosterToFirestore } from '../../data/rosterSeedData'
 import GalleryPicker from '../../components/admin/GalleryPicker'
 import { slugify } from '../../utils/helpers'
 
@@ -49,6 +50,7 @@ export default function AdminDoctors() {
   const [imagePreview, setImagePreview] = useState('')
   const [saving, setSaving] = useState(false)
   const [deletingId, setDeletingId] = useState(null)
+  const [syncingRoster, setSyncingRoster] = useState(false)
   const [galleryPickerOpen, setGalleryPickerOpen] = useState(false)
   const fileRef = useRef()
 
@@ -66,6 +68,20 @@ export default function AdminDoctors() {
   }
 
   useEffect(() => { fetchDoctors() }, [])
+
+  const handleSyncRoster = async () => {
+    setSyncingRoster(true)
+    try {
+      const res = await syncRosterToFirestore()
+      toast.success(`Synced ${res.doctorsCount} doctors & ${res.departmentsCount} departments!`)
+      await fetchDoctors()
+    } catch (err) {
+      console.error(err)
+      toast.error('Failed to sync roster. Check admin permissions.')
+    } finally {
+      setSyncingRoster(false)
+    }
+  }
 
   const openAddModal = () => {
     setEditingId(null)
@@ -245,6 +261,15 @@ export default function AdminDoctors() {
         <div className="flex gap-2">
           <button onClick={fetchDoctors} className="btn-secondary text-sm py-2 px-4">
             <FiRefreshCw size={14} />
+          </button>
+          <button
+            type="button"
+            onClick={handleSyncRoster}
+            disabled={syncingRoster}
+            className="btn-secondary text-xs py-2 px-4 disabled:opacity-60"
+          >
+            <FiRefreshCw size={14} className={syncingRoster ? 'animate-spin' : ''} />
+            {syncingRoster ? 'Syncing...' : 'Sync 9 Doctors & Treatments'}
           </button>
           <button onClick={openAddModal} className="btn-primary text-sm py-2 px-4">
             <FiPlus size={16} /> Add Doctor

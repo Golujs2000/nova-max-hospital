@@ -61,40 +61,6 @@ function Lightbox({ images, index, onClose }) {
   )
 }
 
-// ── Default Fallback Images (verified local assets) ─────────────
-const DEFAULT_IMAGES = [
-  {
-    id: 'def-1',
-    image: '/Infrastructure/operation-theatre.webp',
-    title: 'Modular Operation Theatre'
-  },
-  {
-    id: 'def-2',
-    image: '/Infrastructure/icu-ward-beds.jfif',
-    title: 'Intensive Care Unit (ICU)'
-  },
-  {
-    id: 'def-3',
-    image: '/Infrastructure/laparoscopic-surgery-in-progress.webp',
-    title: 'Advanced Laparoscopy'
-  },
-  {
-    id: 'def-4',
-    image: '/Infrastructure/c-arm-xray-machine.webp',
-    title: 'C-Arm & Digital Imaging'
-  },
-  {
-    id: 'def-5',
-    image: '/Infrastructure/opd-examination-room.webp',
-    title: '24/7 OPD & Consultation'
-  },
-  {
-    id: 'def-6',
-    image: '/Infrastructure/hospital-waiting-lobby.webp',
-    title: 'Patient Waiting Lounge'
-  },
-]
-
 // ── Main ──────────────────────────────────────────────────────
 export default function TreatmentGallery() {
   const [images, setImages] = useState([])
@@ -108,7 +74,8 @@ export default function TreatmentGallery() {
       .finally(() => setLoading(false))
   }, [])
 
-  const displayImages = images && images.length > 0 ? images : DEFAULT_IMAGES
+  const displayImages = images || []
+  if (!loading && displayImages.length === 0) return null
 
   return (
     <section className="section-padding bg-gradient-to-b from-slate-50 to-white border-t border-b border-gray-100">

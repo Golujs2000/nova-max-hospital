@@ -51,7 +51,7 @@ export default function DataDeletion() {
       <section className="page-hero text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container-max">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Data Deletion Request</h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             You have the right to request deletion of your personal data. We will process your request within 30 days.
           </p>
         </motion.div>

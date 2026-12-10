@@ -26,20 +26,20 @@ export default function About() {
 
       <main className="flex-1 bg-white">
         {/* ── Hero ──────────────────────────────────────────────── */}
-        <section className="page-hero text-center border-b border-navy-800">
+        <section className="page-hero text-center">
           <div className="container-max">
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight">
-              Advanced Surgery. <span className="text-primary-400">Expert Care.</span>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-navy-800 mb-6 tracking-tight">
+              Advanced Surgery. <span className="text-primary-600">Expert Care.</span>
             </h1>
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-8">
+            <p className="text-gray-600 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-8">
               {siteData.description}
             </p>
             
             <div className="flex flex-wrap justify-center gap-4">
-              <Link className="btn-accent gap-2 text-base px-8 py-3 font-bold" to="/book-appointment">
+              <Link className="btn-primary gap-2 text-base px-8 py-3 font-bold" to="/book-appointment">
                 <FiCalendar /> Book Appointment
               </Link>
-              <a href={`tel:${siteData.contact.phone}`} className="inline-flex items-center gap-2 px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-[5px] transition-all duration-200 text-base">
+              <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`} className="btn-secondary gap-2 text-base px-8 py-3 font-bold">
                 <FiPhone /> Call Now
               </a>
             </div>

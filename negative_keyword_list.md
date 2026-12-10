@@ -42,12 +42,6 @@ dental
 eye doctor
 eye clinic
 optician
-pediatrician
-child specialist
-baby clinic
-orthopedic
-bone doctor
-joint replacement
 knee surgery
 home remedy
 home remedies

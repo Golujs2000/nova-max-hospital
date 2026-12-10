@@ -107,15 +107,32 @@ export default function SEO({ title, description, image, type = 'website', keywo
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '17:00'
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59'
       }
     ]
   }
-  
+
   if (!excludeHospitalSchema) {
     schemas.push(localSeoSchema)
+  }
+
+  if (!noIndex && pathname !== '/') {
+    const segments = pathname.split('/').filter(Boolean)
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteData.url}/` },
+        ...segments.map((seg, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 2,
+          name: seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          item: `${siteData.url}/${segments.slice(0, idx + 1).join('/')}`,
+        })),
+      ],
+    })
   }
 
   return (
@@ -142,7 +159,7 @@ export default function SEO({ title, description, image, type = 'website', keywo
       <meta name="twitter:image"       content={img} />
 
       {/* Mobile browser chrome colour */}
-      <meta name="theme-color" content="#0060b0" />
+      <meta name="theme-color" content="#0B2D6B" />
 
       {/* JSON-LD Structured Data */}
       {schemas.map((schema, i) => (

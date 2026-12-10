@@ -41,8 +41,9 @@ export default function WhyChooseUs() {
             {/* Main large image */}
             <div className="relative">
               <img
-                src="/gallery/NOVA MAX HOSPITAL.png"
-                alt={`${siteData.name} Facility`}
+                src="/nova-max-hospital-dusk.webp"
+                alt={`${siteData.name} Building`}
+                loading="lazy"
                 className="w-full h-[420px] object-cover rounded-3xl shadow-card-hover border-4 border-white"
               />
 

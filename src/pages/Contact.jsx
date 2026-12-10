@@ -87,10 +87,10 @@ export default function Contact() {
       />
 
       {/* Hero */}
-      <section className="page-hero text-center border-b border-navy-800">
+      <section className="page-hero text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container-max">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             We're here to help. Reach out for appointments or queries.
           </p>
         </motion.div>

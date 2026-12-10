@@ -61,20 +61,21 @@ export default function Home() {
         description={siteData.description}
         keywords={[
           'urology hospital Patna',
+          'Dr M K Sinha urologist',
           'laparoscopy surgery Digha',
           'kidney stone treatment Patna',
-          'male infertility doctor Patna',
-          'sexologist in Patna',
-          'general surgeon Digha',
-          'Dr M K Sinha urologist',
+          'cardiologist in Patna',
+          'neurosurgeon brain spine Patna',
+          'orthopaedic doctor Digha Patna',
+          'gynaecologist obstetrician Patna',
+          'paediatrician child specialist Patna',
+          'dermatologist skin specialist Patna',
           'Nova Max Hospital Digha'
         ]}
         jsonLd={{
           ...hospitalSchema,
-          medicalSpecialty: specNames.length > 0 ? specNames : ['Laparoscopic Surgery', 'Urology', 'General Surgery', 'Gastroenterology'],
-          availableService: specNames.length > 0
-            ? specNames.map(name => ({ '@type': 'MedicalTherapy', name }))
-            : hospitalSchema.availableService
+          medicalSpecialty: specNames,
+          availableService: specNames.map(name => ({ '@type': 'MedicalTherapy', name }))
         }}
       />
 
@@ -179,7 +180,7 @@ export default function Home() {
               Find Us
             </span>
             <h2 className="font-heading text-4xl md:text-5xl font-black text-navy-800 mt-2">Our Location</h2>
-            <p className="text-gray-500 text-lg mt-4 max-w-xl mx-auto">Conveniently located in the heart of the city with ample parking.</p>
+            <p className="text-gray-500 text-lg mt-4 max-w-xl mx-auto">Conveniently located in Digha, Patna with 24/7 emergency access and ample parking.</p>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-10 items-center">

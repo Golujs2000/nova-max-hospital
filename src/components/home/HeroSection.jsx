@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -7,12 +8,14 @@ import {
 } from 'react-icons/fi'
 import { FaUserMd, FaHeartbeat, FaStethoscope, FaAward } from 'react-icons/fa'
 import { siteData } from '../../data/siteData'
+import { useDoctors } from '../../hooks/useDoctors'
+import { useCategories } from '../../hooks/useCategories'
 
 const HERO_CIRCLES = [
-  { icon: FiActivity, label: 'Urology & Andrology', to: '/services/urology' },
-  { icon: FiPlusCircle, label: 'Laparoscopy Surgery', to: '/services/laparoscopy' },
-  { icon: FiHeart, label: 'Uro-Gynecology', to: '/services/uro-gynecology' },
-  { icon: FaStethoscope, label: 'Multi-Speciality Care', to: '/hospital-departments' },
+  { icon: FiActivity, label: 'Urology & Stone Care', to: '/services/urology' },
+  { icon: FiPlusCircle, label: 'Surgical Services', to: '/surgical-services' },
+  { icon: FaStethoscope, label: 'Hospital Departments', to: '/hospital-departments' },
+  { icon: FaUserMd, label: '9+ Expert Doctors', to: '/doctors' },
 ]
 
 const FACILITY_BAR = [
@@ -23,51 +26,6 @@ const FACILITY_BAR = [
   { icon: FiUsers, title: 'Experienced & Caring Team' },
 ]
 
-const KEY_SPECIALTIES = [
-  {
-    title: 'Urology',
-    desc: 'Kidney, Prostate, Bladder & Urinary Tract Care',
-    icon: FiActivity,
-    iconBg: 'bg-blue-100 text-primary-600',
-    to: '/services/urology',
-  },
-  {
-    title: 'Laparoscopy',
-    desc: 'Minimally Invasive Advanced Surgeries',
-    icon: FiPlusCircle,
-    iconBg: 'bg-emerald-100 text-emerald-700',
-    to: '/services/laparoscopy',
-  },
-  {
-    title: 'Uro-Gynecology',
-    desc: 'Urinary & Pelvic Floor Care for Women',
-    icon: FiHeart,
-    iconBg: 'bg-rose-100 text-rose-600',
-    to: '/services/uro-gynecology',
-  },
-  {
-    title: 'Male Infertility',
-    desc: 'Advanced Diagnosis & Treatment Options',
-    icon: FiUsers,
-    iconBg: 'bg-indigo-100 text-indigo-600',
-    to: '/services/male-infertility',
-  },
-  {
-    title: 'Sexology',
-    desc: 'Expert Care for Sexual Health & Wellness',
-    icon: FiShield,
-    iconBg: 'bg-amber-100 text-amber-700',
-    to: '/services/sexology',
-  },
-  {
-    title: 'Multi-Speciality Care',
-    desc: 'Cardiology, Neuro, Ortho, Paediatrics & More',
-    icon: FaStethoscope,
-    iconBg: 'bg-sky-100 text-sky-700',
-    to: '/hospital-departments',
-  },
-]
-
 const BOTTOM_STATS = [
   { value: '30+', label: 'Years of Experience', icon: FaAward },
   { value: '5,000+', label: 'Happy Patients', icon: FaHeartbeat },
@@ -76,30 +34,70 @@ const BOTTOM_STATS = [
   { value: 'Trusted', label: 'Care in Patna', icon: FiShield },
 ]
 
+const PRIORITY_SLUGS = [
+  'urology',
+  'laparoscopy',
+  'cardiology',
+  'neurosurgery',
+  'orthopaedics',
+  'obstetrics-gynaecology',
+]
+
 export default function HeroSection() {
   const cleanPhone = siteData.contact.phone.replace(/\s+/g, '')
+  const { doctors } = useDoctors()
+  const { categories, loading: catsLoading } = useCategories()
+
+  const expertDoc = useMemo(
+    () =>
+      doctors.find(
+        (d) =>
+          d.slug === 'dr-m-k-sinha' ||
+          d.name?.toLowerCase().includes('m. k. sinha') ||
+          d.name?.toLowerCase().includes('m.k. sinha')
+      ) || doctors[0],
+    [doctors]
+  )
+
+  const otherDoctors = useMemo(
+    () => doctors.filter((d) => d.id !== expertDoc?.id).slice(0, 4),
+    [doctors, expertDoc]
+  )
+
+  const keySpecialties = useMemo(() => {
+    const clinical = categories.filter(
+      (c) => c.category === 'Surgical Services' || c.category === 'Hospital Departments'
+    )
+    const sorted = [...clinical].sort((a, b) => {
+      const idxA = PRIORITY_SLUGS.indexOf(a.slug || a.id)
+      const idxB = PRIORITY_SLUGS.indexOf(b.slug || b.id)
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB
+      if (idxA !== -1) return -1
+      if (idxB !== -1) return 1
+      return (a.order ?? 999) - (b.order ?? 999)
+    })
+    return sorted.slice(0, 6)
+  }, [categories])
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-medical-ice via-white to-medical-surface">
       {/* ── Top Split Hero ── */}
       <div className="relative">
-        {/* Right-side Full-Bleed Building Image on Desktop with Curved Left Mask */}
-        <div className="hidden lg:block absolute top-0 right-0 bottom-0 w-[48%] overflow-hidden">
+        {/* Full Hero Background Image on Desktop */}
+        <div className="hidden lg:block absolute inset-0 overflow-hidden pointer-events-none">
           <img
-            src="/gallery/NOVA MAX HOSPITAL.png"
-            alt="Nova Max Hospital Building — Digha, Patna"
-            className="w-full h-full object-cover object-center"
+            src="/nova-max-hero-bg.webp"
+            alt="Nova Max Hospital — Digha, Patna"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-right"
           />
-          {/* Curved soft left fade blending into #E7F2FF */}
-          <svg
-            viewBox="0 0 120 800"
-            preserveAspectRatio="none"
-            className="absolute inset-y-0 left-0 h-full w-28 text-medical-ice fill-current pointer-events-none"
-            aria-hidden="true"
-          >
-            <path d="M0,0 L120,0 C40,220 40,580 120,800 L0,800 Z" />
-          </svg>
-          <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-medical-ice via-medical-ice/60 to-transparent pointer-events-none" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(231,242,255,0.96) 0%, rgba(231,242,255,0.88) 42%, rgba(231,242,255,0.25) 68%, rgba(255,255,255,0.0) 100%)',
+            }}
+          />
         </div>
 
         <div className="container-max px-4 md:px-8 pt-10 pb-20 lg:py-16 relative z-10">
@@ -112,20 +110,19 @@ export default function HeroSection() {
               {/* Pill Badge */}
               <div className="inline-flex items-center gap-2 bg-white/90 border border-primary-100 text-navy-800 text-xs font-heading font-bold px-3.5 py-1.5 rounded-full shadow-sm mb-5">
                 <span className="w-4 h-4 rounded-full bg-primary-600 text-white flex items-center justify-center text-[11px] font-black">+</span>
-                Patna&apos;s Trusted Multi-Speciality Hospital
+                Patna&apos;s 24-Hour Multi-Speciality Hospital
               </div>
 
-              {/* Main Headline */}
+              {/* Main Headline — Urology First */}
               <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.12] text-navy-800 mb-4">
-                Advanced Care in{' '}
-                <span className="text-primary-600">Urology, Laparoscopy</span> &amp; More
+                Expert <span className="text-primary-600">Urology</span>, Laparoscopy &amp; Multi-Speciality Care
               </h1>
 
               <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-2">
-                State-of-the-art hospital with experienced specialists, modern technology and a patient-first approach.
+                Led by Urology &amp; Surgical Care, with 24-hour specialists across Cardiology, Neurosurgery, Orthopaedics, Obstetrics &amp; Gynaecology, Paediatrics, Dermatology &amp; General Medicine.
               </p>
               <p className="font-hindi text-navy-700 text-sm font-medium mb-7">
-                24 घंटे आपातकालीन, पथरी, प्रोस्टेट, हर्निया, बवासीर एवं विशेषज्ञ चिकित्सा सेवा — दीघा, पटना
+                24 घंटे पथरी, प्रोस्टेट, हर्निया, हृदय, मस्तिष्क एवं रीढ़, हड्डी, प्रसूति, बाल रोग एवं जनरल सर्जरी सेवा — दीघा, पटना
               </p>
 
               {/* 4 Circular Specialty Icons */}
@@ -164,7 +161,7 @@ export default function HeroSection() {
               {/* Mobile Building Image */}
               <div className="mt-8 lg:hidden rounded-2xl overflow-hidden shadow-card-hover border-2 border-white">
                 <img
-                  src="/gallery/NOVA MAX HOSPITAL.png"
+                  src="/nova-max-hospital-dusk.webp"
                   alt="Nova Max Hospital Building — Digha, Patna"
                   className="w-full h-56 sm:h-72 object-cover"
                 />
@@ -190,78 +187,129 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Our Expert (Dr. M.K. Sinha) + Our Key Specialties Split ── */}
+      {/* ── Our Expert (Dr. M.K. Sinha First) + Live Key Specialties Split ── */}
       <div className="container-max px-4 md:px-8 py-14 lg:py-16">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Our Expert */}
+          {/* Left: Director / Lead Urologist + Team Links (from Firestore) */}
           <div className="lg:col-span-5 lg:pr-6 lg:border-r lg:border-slate-200">
             <span className="text-xs font-heading font-bold tracking-widest uppercase text-primary-600">
-              Our Expert
+              Lead Specialist &amp; Director
             </span>
             <h2 className="font-heading font-extrabold text-3xl text-navy-800 mt-1 mb-2.5">
-              Dr. M.K. Sinha
+              {expertDoc?.name || 'Dr. M. K. Sinha'}
             </h2>
             <span className="inline-block bg-medical-green text-white text-xs font-bold px-3.5 py-1 rounded-full mb-4">
-              Urologist | 30+ Years of Experience
+              {expertDoc?.specialty || 'Urology'} | {expertDoc?.availableTime || '24 Hours'}
             </span>
             <p className="text-gray-600 text-sm leading-relaxed mb-5">
-              Director of Nova Max Hospital, a highly experienced Surgeon &amp; Urologist with over 30 years of experience in Urology, Laparoscopy and Uro-Gynecology.
+              {expertDoc?.bio || 'Senior Surgeon & Urologist specializing in kidney stone surgery, prostate surgery, advanced laparoscopy, and general surgery.'}
             </p>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-full bg-medical-ice text-navy-800 flex items-center justify-center shrink-0">
-                  <FiAward className="w-4 h-4 text-primary-600" />
+            <div className="space-y-3.5 mb-5">
+              {expertDoc?.qualification && (
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-medical-ice text-navy-800 flex items-center justify-center shrink-0">
+                    <FiAward className="w-4 h-4 text-primary-600" />
+                  </div>
+                  <div className="text-xs leading-relaxed">
+                    <p className="font-heading font-bold text-navy-800">Qualification:</p>
+                    <p className="text-gray-600">{expertDoc.qualification}</p>
+                  </div>
                 </div>
-                <div className="text-xs leading-relaxed">
-                  <p className="font-heading font-bold text-navy-800">Qualification:</p>
-                  <p className="text-gray-600">
-                    MBBS, MS (Gen. Surgery) Patna, SR II Urology (Sir J.J. Hospital Mumbai), FL-ASI, USI, AMASI, IMA
-                  </p>
-                </div>
-              </div>
+              )}
 
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-full bg-medical-ice text-navy-800 flex items-center justify-center shrink-0">
-                  <FiBriefcase className="w-4 h-4 text-primary-600" />
+              {expertDoc?.currentPosition && (
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-medical-ice text-navy-800 flex items-center justify-center shrink-0">
+                    <FiBriefcase className="w-4 h-4 text-primary-600" />
+                  </div>
+                  <div className="text-xs leading-relaxed">
+                    <p className="font-heading font-bold text-navy-800">Current:</p>
+                    <p className="text-gray-600">{expertDoc.currentPosition}</p>
+                  </div>
                 </div>
-                <div className="text-xs leading-relaxed">
-                  <p className="font-heading font-bold text-navy-800">Current:</p>
-                  <p className="text-gray-600">Director &amp; Chief Consultant (Urology &amp; Laparoscopy)</p>
+              )}
+            </div>
+
+            {otherDoctors.length > 0 && (
+              <div className="pt-4 border-t border-slate-200">
+                <p className="text-[11px] font-heading font-bold uppercase tracking-wider text-gray-500 mb-2">
+                  Other Multi-Speciality Doctors
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {otherDoctors.map((doc) => (
+                    <Link
+                      key={doc.id}
+                      to={`/doctors/${doc.slug || doc.id}`}
+                      className="text-xs font-semibold bg-white hover:bg-medical-ice text-navy-800 border border-slate-200 px-2.5 py-1 rounded-lg transition-colors"
+                    >
+                      {doc.name}
+                    </Link>
+                  ))}
+                  <Link
+                    to="/doctors"
+                    className="text-xs font-bold text-primary-600 hover:underline px-2 py-1 inline-flex items-center gap-1"
+                  >
+                    All {doctors.length} Doctors <FiArrowRight className="w-3 h-3" />
+                  </Link>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* Right: Our Key Specialties 3x2 Grid */}
+          {/* Right: Live Key Specialties 3x2 Grid (Urology First, from Firestore) */}
           <div className="lg:col-span-7">
-            <div className="mb-6">
-              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-navy-800">
-                Our Key Specialties
-              </h2>
-              <div className="flex items-center gap-1 mt-2">
-                <span className="w-8 h-1 bg-primary-600 rounded-full" />
-                <span className="w-16 h-1 bg-slate-200 rounded-full" />
+            <div className="flex items-end justify-between mb-6 gap-4">
+              <div>
+                <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-navy-800">
+                  Our Key Specialties
+                </h2>
+                <div className="flex items-center gap-1 mt-2">
+                  <span className="w-8 h-1 bg-primary-600 rounded-full" />
+                  <span className="w-16 h-1 bg-slate-200 rounded-full" />
+                </div>
               </div>
+              <Link to="/hospital-departments" className="text-xs font-bold text-primary-600 hover:underline inline-flex items-center gap-1 shrink-0">
+                View All <FiArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {KEY_SPECIALTIES.map(({ title, desc, icon: Icon, iconBg, to }) => (
-                <Link
-                  key={title}
-                  to={to}
-                  className="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover border border-primary-100/70 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center group"
-                >
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${iconBg} group-hover:scale-105 transition-transform`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-heading font-bold text-navy-800 text-sm mb-1 group-hover:text-primary-600 transition-colors">
-                    {title}
-                  </h3>
-                  <p className="text-gray-500 text-xs leading-relaxed">{desc}</p>
-                </Link>
-              ))}
-            </div>
+            {catsLoading ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="bg-white rounded-2xl p-5 h-36 animate-pulse border border-slate-100" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {keySpecialties.map((spec) => {
+                  const isUrl = spec.icon && (spec.icon.startsWith('http') || spec.icon.startsWith('/') || spec.icon.includes('.'))
+                  return (
+                    <Link
+                      key={spec.id}
+                      to={`/services/${spec.slug || spec.id}`}
+                      className="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover border border-primary-100/70 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center group"
+                    >
+                      <div className="w-12 h-12 rounded-full bg-medical-ice text-primary-600 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                        {spec.icon ? (
+                          isUrl ? (
+                            <img src={spec.icon} alt="" className="w-6 h-6 object-contain" />
+                          ) : (
+                            <span className="text-xl">{spec.icon}</span>
+                          )
+                        ) : (
+                          <FiActivity className="w-5 h-5" />
+                        )}
+                      </div>
+                      <h3 className="font-heading font-bold text-navy-800 text-sm mb-1 group-hover:text-primary-600 transition-colors">
+                        {spec.name}
+                      </h3>
+                      <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">{spec.description}</p>
+                    </Link>
+                  )
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

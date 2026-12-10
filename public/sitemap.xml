@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Pages -->
   <url><loc>https://novamaxhospital.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://novamaxhospital.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://novamaxhospital.com/hospital-departments</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -7,23 +8,50 @@
   <url><loc>https://novamaxhospital.com/critical-care</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/facilities-diagnostics</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/doctors</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://novamaxhospital.com/dr-m-k-sinha-boring-canal-road</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/dr-m-k-sinha-boring-canal-road</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/gallery</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://novamaxhospital.com/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://novamaxhospital.com/contact</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://novamaxhospital.com/book-appointment</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  
-  <!-- Department Pages -->
-  <url><loc>https://novamaxhospital.com/services/urology</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/book-appointment</loc><changefreq>monthly</changefreq><priority>0.95</priority></url>
+
+  <!-- Doctor Profile Pages (All 9 Specialists) -->
+  <url><loc>https://novamaxhospital.com/doctors/dr-m-k-sinha</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-ankit-prakash</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-sanjeev-kr-sinha</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-priya-ranjan</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-gyan-prakash</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-s-ghosh</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-r-k-sinha</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-jyoti</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/doctors/dr-pradeep-kumar</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Surgical Services & Hospital Departments -->
+  <url><loc>https://novamaxhospital.com/services/urology</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/laparoscopy</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/services/general-surgery</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/neurosurgery</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/orthopaedics</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/obstetrics-gynaecology</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/cardiology</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/paediatrics</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/general-medicine</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/dermatology-skin-vd</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/services/uro-gynecology</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/services/male-infertility</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/services/sexology</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://novamaxhospital.com/services/icu-emergency-care</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://novamaxhospital.com/services/hemodialysis-pathology</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
-  <!-- Surgeries & Treatment Pages -->
+  <!-- Critical Care, Facilities & Diagnostics -->
+  <url><loc>https://novamaxhospital.com/services/icu-emergency-care</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/services/icu-ventilator-care</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/services/emergency-trauma-care</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://novamaxhospital.com/services/post-surgical-hdu</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novamaxhospital.com/services/ambulance-service</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novamaxhospital.com/services/modular-operation-theatre</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novamaxhospital.com/services/ac-wards-private-rooms</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novamaxhospital.com/services/in-house-pharmacy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novamaxhospital.com/services/hemodialysis-pathology</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+
+  <!-- Key High-Intent Treatment Pages -->
   <url><loc>https://novamaxhospital.com/services/urology/treatment/kidney-stone-treatment</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/urology/treatment/prostate-surgery</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/urology/treatment/rirs</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
@@ -31,8 +59,13 @@
   <url><loc>https://novamaxhospital.com/services/laparoscopy/treatment/laparoscopic-hernia-repair</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/laparoscopy/treatment/laparoscopic-appendectomy</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/general-surgery/treatment/piles-laser-stapled-surgery</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://novamaxhospital.com/services/general-surgery/treatment/varicose-veins-laser-therapy</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://novamaxhospital.com/services/uro-gynecology/treatment/laparoscopic-hysterectomy-myomectomy</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://novamaxhospital.com/services/neurosurgery/treatment/brain-spine-trauma-surgery</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/neurosurgery/treatment/slip-disc-spine-decompression</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/orthopaedics/treatment/fracture-trauma-care</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/cardiology/treatment/ecg-2d-echo-evaluation</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/obstetrics-gynaecology/treatment/antenatal-high-risk-pregnancy</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/paediatrics/treatment/newborn-neonatal-care</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novamaxhospital.com/services/dermatology-skin-vd/treatment/acne-scar-treatment</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://novamaxhospital.com/services/male-infertility/treatment/varicocele-treatment</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://novamaxhospital.com/services/sexology/treatment/erectile-dysfunction</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
 

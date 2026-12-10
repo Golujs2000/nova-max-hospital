@@ -171,14 +171,14 @@ function ImgTile({ img, className = '', large = false, onClick }) {
   if (!img) return <PlaceholderTile className={className} />
   return (
     <div
-      className={`overflow-hidden rounded-[5px] group relative cursor-pointer ${className}`}
+      className={`overflow-hidden rounded-2xl group relative cursor-pointer ${className}`}
       onClick={onClick}
     >
       <MediaRender
         img={img}
         scaleClass={large ? 'group-hover:scale-105 duration-1000' : 'group-hover:scale-105 duration-700'}
       />
-      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 rounded-[5px] flex items-center justify-center">
+      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 rounded-2xl flex items-center justify-center">
         <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
           View
         </span>
@@ -235,7 +235,7 @@ export default function GalleryStrip() {
               Modern Clinic <span className="text-primary-600">Infrastructure</span>
             </h2>
             <p className="text-gray-500 text-lg leading-relaxed">
-              Established in 2026, {siteData.name} provides a calm, welcoming environment designed for your comfort. With a dedicated team of over 5 expert doctors, our infrastructure is optimized for focused consultation and effective surgical healing.
+              Established in 2026, {siteData.name} provides a calm, welcoming environment designed for your comfort. With a dedicated team of 9+ expert doctors, our infrastructure is optimized for focused consultation and effective surgical healing.
             </p>
           </motion.div>
 
@@ -278,7 +278,7 @@ export default function GalleryStrip() {
               <div className="col-span-1 bg-gray-100 rounded-[5px] animate-pulse" />
             </div>
           </>
-        ) : (
+        ) : all.length === 0 ? null : (
           <>
             {/* Mobile: simple 2-col grid */}
              <div className="grid grid-cols-2 gap-3 md:hidden">

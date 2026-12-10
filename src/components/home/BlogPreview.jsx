@@ -3,33 +3,11 @@ import { FiArrowRight } from 'react-icons/fi'
 import { useBlogs } from '../../hooks/useBlog'
 import { formatDate } from '../../utils/helpers'
 
-const FALLBACK_POSTS = [
-  {
-    id: 'b1',
-    title: 'Laparoscopic Surgery: What You Need to Know',
-    excerpt: 'Learn about the benefits of minimally invasive surgery and how it can help you recover faster than traditional open surgery.',
-    date: 'OCTOBER 19, 2026',
-    image: '/gallery/hospital-1.jpg'
-  },
-  {
-    id: 'b2',
-    title: 'Kidney Stones: When Do You Need Surgery?',
-    excerpt: 'Discover the different treatment options available for kidney stones and when surgical intervention becomes necessary.',
-    date: 'NOVEMBER 05, 2026',
-    image: '/gallery/hospital-2.jpg'
-  },
-  {
-    id: 'b3',
-    title: 'Jaundice: When Is It a Surgical Emergency?',
-    excerpt: 'Understand the difference between medical and surgical jaundice, and when you should seek immediate help.',
-    date: 'DECEMBER 12, 2026',
-    image: '/gallery/hospital-3.jpg'
-  },
-]
-
 export default function BlogPreview() {
   const { blogs, loading } = useBlogs()
-  const displayed = (blogs.length >= 3 ? blogs : FALLBACK_POSTS).slice(0, 3)
+  const displayed = blogs.slice(0, 3)
+
+  if (!loading && displayed.length === 0) return null
 
   return (
     <section className="py-20 md:py-28 bg-slate-50">

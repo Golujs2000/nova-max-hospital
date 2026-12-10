@@ -50,10 +50,10 @@ export default function AppointmentForm() {
   const { categories: departments } = useCategories()
   const { doctors } = useDoctors()
 
-  const departmentList = useMemo(() => {
-    const fromDb = departments.map((s) => s.name).filter(Boolean)
-    return [...new Set([...fromDb, ...(siteData.departments || [])])]
-  }, [departments])
+  const departmentList = useMemo(
+    () => departments.map((s) => s.name).filter(Boolean),
+    [departments]
+  )
 
   // Pre-fill from URL query parameters (?doctor=...&dept=...)
   useEffect(() => {

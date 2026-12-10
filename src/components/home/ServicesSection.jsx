@@ -4,16 +4,28 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiActivity, FiArrowRight } from 'react-icons/fi'
 import { useCategories } from '../../hooks/useCategories'
 
-const TABS = ['All', 'Hospital Departments', 'Surgical Services']
+const TABS = ['All', 'Surgical Services', 'Hospital Departments', 'Critical & Emergency Care']
 
 export default function ServicesSection() {
   const { categories: departments, loading } = useCategories()
   const [activeTab, setActiveTab] = useState('All')
 
-  const filtered = departments.filter(d => {
-    if (activeTab === 'All') return d.category === 'Surgical Services' || d.category === 'Hospital Departments'
-    return d.category === activeTab
-  })
+  const filtered = departments
+    .filter(d => {
+      if (activeTab === 'All') {
+        return (
+          d.category === 'Surgical Services' ||
+          d.category === 'Hospital Departments' ||
+          d.category === 'Critical & Emergency Care'
+        )
+      }
+      return d.category === activeTab
+    })
+    .sort((a, b) => {
+      if ((a.slug || a.id) === 'urology') return -1
+      if ((b.slug || b.id) === 'urology') return 1
+      return (a.order ?? 999) - (b.order ?? 999)
+    })
 
   return (
     <section className="py-16 md:py-24 border-y border-primary-100/40 section-bg-light">

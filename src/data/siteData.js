@@ -12,7 +12,7 @@ export const siteData = {
   description:
     'We are Nova Max Private Hospital in Digha, Patna, offering expert care in urology, laparoscopy, general surgery, male infertility, and sexology. Our skilled urologists and surgeons specialize in kidney stone treatment, laparoscopic procedures, and comprehensive urological solutions. With a modern modular operation theatre, ICU, hemodialysis unit, and in-house pathology lab, we deliver advanced medical care you can trust. Our dedicated team of doctors and compassionate nursing staff ensure every patient receives personalized attention and quality treatment. Visit us for exceptional healthcare services in Patna.',
   founded: '2026',
-  url: 'https://nova-max-hospital-4ac39.web.app',
+  url: 'https://novamaxhospital.com',
   logo: '/favicon.png',
 
   // ── Contact & Location ───────────────────────────────────────
@@ -74,9 +74,18 @@ export const siteData = {
       'Patna hospital contact number',
       'doctors in Digha Patna',
       'doctor consult fee Patna',
-      'dialysis hospital Digha'
+      'dialysis hospital Digha',
+      'cardiologist in Patna',
+      'neurosurgeon brain spine Patna',
+      'orthopedic doctor Digha Patna',
+      'gynecologist obstetrician Patna',
+      'pediatrician child specialist Patna',
+      'dermatologist skin specialist Patna',
+      'general physician Digha Patna',
+      'laser piles fistula surgery Patna',
+      '24 hour emergency ICU hospital Patna'
     ],
-    ogImage: '/og-image.jpg',
+    ogImage: '/nova-max-hero-bg.webp',
   },
 
   // ── Regional Reach ───────────────────────────────────────────
